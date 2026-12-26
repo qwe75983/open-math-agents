@@ -1,6 +1,9 @@
 import OMAReductions.R_oeis_a266118_R1
 
+-- Credit: @Cameron-Lyons
+-- Shorter proof below.
 -- Credit: @qwe75983
+-- First proof on main: @charlesbreeze (#333125).
 
 /-!
 # Fresh factorial multiples in A266117

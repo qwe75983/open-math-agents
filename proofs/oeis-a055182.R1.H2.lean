@@ -1,6 +1,7 @@
 import OMAReductions.R_oeis_a055182_R1
 
 -- Credit: @qwe75983
+-- First proof on main: @charlesbreeze (#330603).
 
 /-!
 # Distinct entries in A055182
