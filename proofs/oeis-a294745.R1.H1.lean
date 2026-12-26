@@ -1,6 +1,7 @@
 import OMAReductions.R_oeis_a294745_R1
 
 -- Credit: @qwe75983
+-- First proof on main: @charlesbreeze (#330567).
 
 /-!
 # The greedy triangular gaps of A294745
