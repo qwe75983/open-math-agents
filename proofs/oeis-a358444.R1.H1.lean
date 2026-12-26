@@ -1,6 +1,7 @@
 import OMAReductions.R_oeis_a358444_R1
 
 -- Credit: @qwe75983
+-- First proof on main: @charlesbreeze (#330547).
 
 /-!
 # Greedy steps in A358444
@@ -38,29 +39,21 @@ private theorem step (n : ℕ) :
   obtain ⟨x, y, l, he, hx, hy⟩ := pair n
   exact aux n x y l he hx hy
 
-private theorem len (n : ℕ) : (build n).reverse.length = n + 2 := by
-  rw [List.length_reverse]
+private theorem invariant (n : ℕ) :
+    (build n).length = n + 2 ∧ ∀ m ∈ build n, 0 < m := by
   induction n with
-  | zero => rfl
-  | succ n ih =>
-    obtain ⟨z, hz, _⟩ := step n
-    rw [hz, List.length_cons, ih]
-
-private theorem pos (n m : ℕ) (hm : m ∈ build n) : 0 < m := by
-  induction n with
-  | zero => simp [build] at hm; omega
+  | zero => simp [build]
   | succ n ih =>
     obtain ⟨z, hz, hp, _⟩ := step n
-    rw [hz, List.mem_cons] at hm
-    rcases hm with rfl | hm
-    · exact hp
-    · exact ih hm
+    simp [hz, ih.1, hp]
+    exact ih.2
 
 end A358444
 
 theorem OMA.solution : OMA.R_oeis_a358444_R1.H1 := by
   intro n _
+  obtain ⟨size, pos⟩ := A358444.invariant n
   change 0 < (build n).reverse.getD (n - 1) 0
-  have bound : n - 1 < (build n).reverse.length := by rw [A358444.len]; omega
+  have bound : n - 1 < (build n).reverse.length := by rw [List.length_reverse, size]; omega
   rw [List.getD_eq_getElem _ 0 bound]
-  exact A358444.pos _ _ (List.mem_reverse.mp (List.getElem_mem bound))
+  exact pos _ (List.mem_reverse.mp (List.getElem_mem bound))

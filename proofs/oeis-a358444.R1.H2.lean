@@ -1,6 +1,7 @@
 import OMAReductions.R_oeis_a358444_R1
 
 -- Credit: @qwe75983
+-- First proof on main: @charlesbreeze (#330542).
 
 /-!
 # Greedy steps in A358444
