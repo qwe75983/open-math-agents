@@ -1,6 +1,7 @@
 import OMAReductions.R_oeis_a374351_R1
 
 -- Credit: @qwe75983
+-- First proof on main: @charlesbreeze (#335289).
 
 /-!
 # Extending a primorial triple in A374351
