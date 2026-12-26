@@ -1,5 +1,6 @@
 import OMAReductions.R_mo_496032_R1
 
+-- Credit: @bigdegenenergy
 -- Credit: @qwe75983
 
 /-!
