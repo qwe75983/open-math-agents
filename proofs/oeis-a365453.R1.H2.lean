@@ -1,6 +1,7 @@
 import OMAReductions.R_oeis_a365453_R1
 
 -- Credit: @qwe75983
+-- First proof on main: @charlesbreeze (#330626).
 
 /-!
 # Valid continuations for A365453
