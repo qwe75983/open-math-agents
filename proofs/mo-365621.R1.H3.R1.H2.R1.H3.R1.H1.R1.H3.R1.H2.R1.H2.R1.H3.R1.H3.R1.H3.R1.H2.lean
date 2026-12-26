@@ -1,5 +1,6 @@
 import OMAReductions.R_mo_365621_R1_H3_R1_H2_R1_H3_R1_H1_R1_H3_R1_H2_R1_H2_R1_H3_R1_H3_R1_H3_R1
 
+-- Credit: @bigdegenenergy
 -- Credit: @qwe75983
 
 /-!
