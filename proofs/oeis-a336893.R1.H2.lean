@@ -1,6 +1,9 @@
 import OMAReductions.R_oeis_a336893_R1
 
+-- Credit: @mjkang-estrella (Codex)
+-- Shorter proof below.
 -- Credit: @qwe75983
+-- First proof: @charlesbreeze (#328751).
 
 /-!
 # Injectivity of A336893
@@ -34,12 +37,12 @@ private theorem oddCat (l : List ℕ) (n : ℕ) : Odd (cat (l ++ [ones (n + 1)])
   ring
 
 private theorem valid (l : List ℕ) :
-    0 < OMA.S_oeis_a336893.next l ∧ OMA.S_oeis_a336893.next l ∉ l := by
+    OMA.S_oeis_a336893.next l ∉ l := by
   let e := digSum l + l.sum
-  have high : digSum l + l.sum < 2 ^ e := Nat.lt_two_pow_self (n := e)
-  obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (show 2 ^ e - digSum l ≠ 0 by omega)
+  have high := Nat.lt_two_pow_self (n := e)
+  let n := 2 ^ e - digSum l - 1
   let k := ones (n + 1)
-  have big : l.sum < k := lt_of_lt_of_le (by omega : l.sum < n + 1) (digits (n + 1)).2
+  have big : l.sum < k := by have := (digits (n + 1)).2; omega
   have total : digSum (l ++ [k]) = 2 ^ e := by
     have h : digSum (l ++ [k]) = digSum l + (n + 1) := by
       simp [digSum, k, (digits (n + 1)).1]
@@ -48,7 +51,7 @@ private theorem valid (l : List ℕ) :
     refine ⟨k, by omega, fun hm => (Nat.not_le_of_lt big) (List.le_sum_of_mem hm), ?_⟩
     rw [total]
     exact (Nat.coprime_two_left.mpr (oddCat l n)).pow_left e
-  exact ⟨(Nat.sInf_mem h).1, (Nat.sInf_mem h).2.1⟩
+  exact (Nat.sInf_mem h).2.1
 
 private theorem earlier {i j : ℕ} (h : i < j) :
     OMA.S_oeis_a336893.next (L i) ∈ L j := by
@@ -63,9 +66,7 @@ theorem OMA.solution : OMA.R_oeis_a336893_R1.H2 := by
   change 1 ≤ i at hi
   change 1 ≤ j at hj
   unfold a at he
-  rcases lt_trichotomy i j with h | h | h
-  · exact ((A336893.valid (L (j - 1))).2
-      (he ▸ A336893.earlier (i := i - 1) (j := j - 1) (by omega))).elim
-  · exact h
-  · exact ((A336893.valid (L (i - 1))).2
-      (he.symm ▸ A336893.earlier (i := j - 1) (j := i - 1) (by omega))).elim
+  rcases lt_trichotomy (i-1) (j-1) with h | h | h
+  · exact (A336893.valid _ (he ▸ A336893.earlier h)).elim
+  · omega
+  · exact (A336893.valid _ (he.symm ▸ A336893.earlier h)).elim
